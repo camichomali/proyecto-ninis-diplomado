@@ -1,0 +1,113 @@
+---
+title: "Jóvenes que no estudian ni trabajan: ¿quiénes son y cómo llegar a ellos?"
+subtitle: "Diplomado Data Science para las Ciencias Sociales · Machine Learning · UDP"
+author: "Natalia Llaumett · Maximiliano Correa · Camila Chomalí"
+format:
+  revealjs:
+    theme: moon
+    slide-number: true
+    transition: fade
+    width: 1280
+    height: 720
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## No basta con contar cuántos son {.smaller}
+
+> *Para llegar a ellos hay que saber quiénes son y qué necesita cada uno.*
+
+:::::: columns
+::: {.column width="33%"}
+### 13,2%
+
+de los jóvenes de **15 a 24 años** no estudia ni trabaja *(abril–junio 2025)*
+:::
+
+::: {.column width="33%"}
+### 21,8%
+
+es NINI en el **quintil de menores ingresos**, frente a **6%** en el más alto
+:::
+
+::: {.column width="33%"}
+### 2 de 3
+
+NINIs **no buscan trabajo**: necesitan otro tipo de apoyo
+:::
+::::::
+
+::: aside
+**Fuente:** OCEC UDP (2025), con datos de la ENE (INE) y la Casen 2022.
+:::
+
+------------------------------------------------------------------------
+
+## Pregunta, Objetivo y Datos {.smaller}
+
+::: {style="text-align: center;"}
+**¿Qué características individuales y del hogar predicen que un joven de 15 a 29 años no estudie ni trabaje, y qué distingue a cada tipo de NINI?**
+:::
+
+**Datos:** Casen 2024 (Ministerio de Desarrollo Social y Familia) · jóvenes de 15 a 29 años · **70% entrenamiento y 30% prueba**, estratificada.
+
+::::: {.columns style="margin-top: 0.8em; font-size: 0.88em;"}
+::: {.column width="45%"}
+#### Etapa 1 · $Y_1$
+
+**Jóvenes de 15 a 29 años (Casen 2024)**
+
+- **No NINI:** Estudia o trabaja
+- **NINI:** `asiste = 2` y `activ = 2 o 3`
+:::
+
+::: {.column width="55%"}
+#### Etapa 2 · $Y_2$ (solo NINIs)
+
+- **Desocupado:** busca trabajo (`activ = 2`)\
+  → *Intermediación laboral y capacitación*
+- **Inactivo por cuidados:** (`o7 = 3, 4, 5 o 10`)\
+  → *Salas cuna y sistema de cuidados*
+- **Inactivo por otras razones:** (resto de `o7`)\
+  → *Reinserción educativa, salud y apoyo psicosocial*
+:::
+:::::
+
+::: {style="font-size: 0.55em; color: #b8c4cc; border-top: 1px solid #3a505c; padding-top: 0.5em; margin-top: 1.5em;"}
+<strong>Diccionario Casen 2024:</strong> <code>asiste</code> = asiste a educación (1 sí, 2 no) · <code>activ</code> = condición de actividad (1 ocupado, 2 desocupado, 3 inactivo) · <code>o7</code> = razón por la que no buscó trabajo (3 cuidar niños, 4 cuidar adulto mayor, 5 cuidar otro familiar, 10 quehaceres del hogar).
+:::
+
+------------------------------------------------------------------------
+
+## Variables, Modelos y Evaluación {.smaller}
+
+::::: {.columns style="font-size: 0.78em; gap: 1.5em;"}
+::: {.column width="46%"}
+### Variables 
+
+- **Individuales:** sexo, edad, años de escolaridad, hijos, discapacidad, condición migrante, pueblo indígena
+- **Hogar:** quintil de ingreso autónomo, escolaridad del jefe de hogar, niños \< 6 años, mayores o dependientes, tamaño del hogar
+- **Territorio:** región, zona urbana o rural
+:::
+
+::: {.column width="54%"}
+### Modelos y evaluación
+
+| Modelo              | Rol                      |
+|:--------------------|:-------------------------|
+| **Baseline**        | Siempre «no NINI» (piso) |
+| **Lasso logístico** | Selección de variables   |
+| **CART**            | Reglas interpretables    |
+| **Random Forest**   | Predicción e importancia |
+
+- **Métricas:** matriz de confusión, **sensibilidad (principal)** (% de NINIs reales detectados), precisión y *balanced accuracy*.
+- **Etapa 2:** CART y Random Forest clasifican los 3 tipos de NINI.
+:::
+:::::
+
+::: {style="font-size: 0.52em; color: #b8c4cc; border-top: 1px solid #3a505c; padding-top: 0.45em; margin-top: 1em;"}
+<strong>Diccionario Casen 2024:</strong> <code>sexo</code>, <code>edad</code> · <code>esc</code> = escolaridad · <code>s5</code> = hijos nacidos vivos · <code>disc_wg</code> = discapacidad · <code>lugar_nac</code> = nacido fuera de Chile · <code>pueblos_indigenas</code> = pueblo indígena · <code>qaut</code> = quintil autónomo · <code>pco1 = 1</code>: jefe de hogar · <code>depen_fun</code> = dependencia funcional · <code>may60c</code> = mayores de 60 · <code>numper</code> = personas en el hogar · <code>region</code> · <code>area</code> = urbano/rural.
+:::
