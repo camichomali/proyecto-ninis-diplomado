@@ -259,7 +259,7 @@ VARIABLES Y MODELOS
 
 ::::: {.modelos}
 ::: {.modelo}
-**Modelo de referencia**
+**Baseline**
 
 Siempre «no NINI»: el piso a superar
 :::
@@ -304,19 +304,13 @@ Balanced accuracy
 :::
 
 ::: {.notes}
-En esta lámina mostramos con qué información vamos a predecir y cómo lo vamos a hacer.
+Las variables predictoras se agrupan en tres dimensiones.
 
-Usamos tres tipos de variables. Primero, las del joven: su sexo, su edad, cuántos años estudió, si tiene hijos, si tiene alguna discapacidad, si es migrante y si pertenece a un pueblo indígena. Segundo, las de su hogar: el nivel de ingresos, cuánto estudió el jefe de hogar y si en la casa hay niños pequeños o personas que necesitan cuidados. Y tercero, dónde vive: la región y si es una zona urbana o rural.
+Las individuales: sexo, edad, escolaridad, tener hijos, discapacidad, condición migrante y pertenencia a un pueblo indígena. Las del hogar: quintil de ingreso, escolaridad del jefe de hogar y la presencia de niños pequeños o personas dependientes, que capturan la carga de cuidados. Y las territoriales: región y zona urbana o rural. Esperamos que pesen distinto según el tipo de NINI: por ejemplo, tener hijos debería predecir sobre todo la inactividad por cuidados.
 
-Esperamos que estas variables pesen distinto según el tipo de NINI. Por ejemplo, tener hijos pequeños debería predecir sobre todo a los jóvenes que están en la casa cuidando.
+Excluimos a propósito variables como el ingreso del trabajo o las horas trabajadas, porque solo existen si la persona trabaja, y eso sería fuga de información.
 
-Dejamos fuera, a propósito, variables como el sueldo o las horas trabajadas. Esas solo existen si la persona trabaja, así que le estarían "soplando" la respuesta al modelo.
+En cuanto a los modelos, partimos con un baseline que predice siempre la clase mayoritaria. Como alrededor del 15% de los jóvenes es NINI, ese modelo acierta cerca de 85% sin detectar a nadie, así que es el piso a superar. Después comparamos Lasso logístico, para ver qué variables importan; árboles de clasificación, para obtener reglas interpretables; y Random Forest, para mejorar la predicción.
 
-Para predecir, comparamos cuatro modelos, que se leen de izquierda a derecha. Partimos con un modelo de referencia, lo que en inglés se llama baseline, igual que en la clase 1. Es la vara mínima. Imaginen 100 jóvenes: 13 son NINI y 87 no. Un modelo flojo, que no mira ningún dato y a todos les dice "tú no eres NINI", acierta con los 87 que no lo son. O sea, acierta el 87% de las veces, pero no encuentra a ningún NINI. Por eso un 87% de acierto no es mérito: se logra sin hacer nada. Nuestros modelos tienen que superar a ese modelo de referencia y, sobre todo, encontrar a los NINIs. La cifra exacta para jóvenes de 15 a 29 años la vamos a calcular con la Casen.
-
-Luego usamos Lasso, que nos dice qué variables realmente importan. Después, un árbol de decisión, que entrega reglas fáciles de explicar, como "mujer con un hijo pequeño en un hogar de bajos ingresos". Y por último Random Forest, que combina muchos árboles para predecir mejor.
-
-Al final, evaluamos todos los modelos con datos que no usaron para aprender: el 30% que dejamos aparte. Nos fijamos sobre todo en la sensibilidad, es decir, de todos los jóvenes que realmente son NINI, cuántos logra detectar el modelo. Es lo más importante porque, si queremos llegar a ellos con un programa, el peor error es dejar fuera a un joven que sí lo necesita. Pero también miramos la precisión, para no marcar como NINI a quien no lo es.
-
-En la segunda etapa repetimos este proceso solo con los NINIs, para distinguir los tres tipos. Muchas gracias.
+Finalmente, evaluamos todos los modelos en el 30% de prueba con la matriz de confusión. Nuestra métrica principal es la sensibilidad: de todos los jóvenes que realmente son NINI, qué porcentaje detecta el modelo. La elegimos porque el accuracy engaña: predecir "no NINI" para todos acierta cerca de 85%, pero no detecta a ninguno. Y porque para focalizar un programa, dejar fuera a un NINI es más grave que incluir a alguien que no lo necesita. Como un modelo que marca a todos como NINI tendría sensibilidad perfecta, también reportamos la precisión y la balanced accuracy. Muchas gracias.
 :::
