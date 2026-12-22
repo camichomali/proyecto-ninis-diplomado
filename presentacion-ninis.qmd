@@ -1,0 +1,316 @@
+---
+pagetitle: "Jóvenes que no estudian ni trabajan"
+lang: es
+format:
+  revealjs:
+    width: 960
+    height: 540
+    margin: 0
+    center: false
+    controls: false
+    progress: false
+    slide-number: false
+    menu:
+      side: left
+      numbers: true
+    transition: none
+    embed-resources: true
+    include-in-header:
+      text: |
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@700&display=swap">
+        <style>
+        /* ---------- Colores y fuentes ---------- */
+        :root {
+          --azul-noche: #0B2545;  --azul-panel: #13315C;  --azul: #1D5FA8;
+          --celeste: #8DC8F5;     --claro: #F4F8FD;       --gris: #43546A;
+          --texto-panel: #D6E4F3; --borde: #D3DEEC;
+          --titulos: "Space Grotesk", "Inter", Arial, sans-serif;
+          --cuerpo: "Inter", Arial, sans-serif;
+        }
+
+        /* ---------- Base ---------- */
+        .reveal .slides { text-align: left; }
+        .reveal .slides section { padding: 0; height: 540px; font: 400 12px/15.6px var(--cuerpo); color: var(--gris); }
+        .reveal .slides section * { box-sizing: border-box; }
+        .reveal .slides section p { margin: 0; font-size: inherit; line-height: inherit; }
+        .reveal .slides section strong { color: var(--azul-noche); font-weight: 700; }
+        .reveal .slides section h2 {
+          position: absolute; left: 64px; top: 86.4px; width: 832px; margin: 0; padding: 0; border: 0;
+          font: 700 22px/25.3px var(--titulos); color: var(--azul-noche); text-transform: none;
+        }
+        .antetitulo, .autores, .idea, .datos, .cifras, .fuente, .caja, .etapa,
+        .conectores, .variables, .modelos, .nota, .diccionario { position: absolute; left: 64px; width: 832px; }
+        .antetitulo, .etapa { font: 700 12px/14.4px var(--titulos); letter-spacing: .95px; color: var(--azul); white-space: nowrap; }
+        .antetitulo { top: 64px; }
+        .idea { border-left: 3px solid var(--azul); padding-left: 14px; font-size: 15px; line-height: 19.5px; color: var(--azul-noche); }
+
+        /* ---------- Lámina 1: portada ---------- */
+        .reveal .slides section.portada h2 { width: 700px; font-size: 32px; line-height: 35.2px; color: var(--claro); }
+        .portada .antetitulo { color: var(--celeste); }
+        .autores { top: 170.8px; font-size: 15px; line-height: 18px; color: #BCD3EE; }
+        .portada .idea { top: 216.8px; width: 583px; height: 40.5px; line-height: 20.25px; border-color: var(--celeste); color: var(--claro); }
+        .cifras { top: 312.3px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .cifra { height: 147.7px; padding: 12.6px 12px 0 20px; background: var(--azul-panel); border-top: 3px solid var(--celeste);
+                 font-size: 14px; line-height: 18.9px; color: var(--texto-panel); }
+        .reveal .slides section .cifra strong { display: block; margin-bottom: 6.8px; font: 700 44px/50.8px var(--titulos); color: var(--celeste); }
+        .fuente { top: 493.6px; line-height: 14.4px; color: #9DB8D9; }
+
+        /* ---------- Lámina 2: diagrama ---------- */
+        .pregunta .idea { top: 127.7px; height: 39px; font-style: italic; }
+        .datos { top: 186.7px; line-height: 14.4px; }
+        .etapa { top: 217.1px; letter-spacing: .7px; }
+        .e1 { left: 254px; }  .e2 { left: 474px; }
+        .conectores { left: 0; top: 0; width: 960px; height: 540px; }
+        .caja { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 12px;
+                line-height: 18px; white-space: nowrap; }
+        .reveal .slides section .caja strong { display: block; font: 700 14px/18.2px var(--titulos); }
+        .jovenes { left: 64px; top: 277.1px; width: 150px; height: 70px; background: var(--azul-noche); color: var(--texto-panel); }
+        .reveal .slides section .jovenes strong { font-size: 15px; line-height: 19.5px; color: var(--claro); white-space: normal; }
+        .no-nini { left: 254px; top: 245.1px; width: 170px; height: 62px; border: 1px solid #C3D3E6; }
+        .reveal .slides section .no-nini strong { color: var(--gris); }
+        .nini { left: 254px; top: 313.1px; width: 170px; height: 70px; background: var(--celeste); color: var(--azul-noche); }
+        .tipo { left: 474px; width: 422px; height: 62px; background: var(--azul-noche); color: var(--texto-panel); }
+        .reveal .slides section .tipo strong { color: var(--celeste); }
+        .t1 { top: 245.1px; }  .t2 { top: 317.1px; }  .t3 { top: 389.1px; }
+
+        /* ---------- Lámina 3: variables y modelos ---------- */
+        .variables { top: 123.7px; display: grid; grid-template-columns: 292.5px 292.5px 215px; gap: 16px; }
+        .grupo { height: 159.2px; padding: 10.5px 16px; background: var(--claro); border: 1px solid var(--borde); }
+        .reveal .slides section .grupo strong { display: block; margin-bottom: 5.8px; font: 700 15px/19.5px var(--titulos); color: var(--azul); }
+        .reveal .slides section .grupo ul { margin: 0; padding: 0 0 0 14px; list-style: none; }
+        .reveal .slides section .grupo li { position: relative; margin: 0; font-size: 12px; line-height: 18px; }
+        .reveal .slides section .grupo li::before { content: "•"; position: absolute; left: -11px; }
+        .modelos { top: 296.9px; display: grid; grid-template-columns: repeat(4, 133.6px) 189.5px; column-gap: 27px; }
+        .modelo { position: relative; height: 104.4px; padding: 9px 7px 0 11px; background: var(--azul-noche); color: var(--texto-panel); }
+        .reveal .slides section .modelo > p:first-child > strong { display: block; margin-bottom: 3.8px; font: 700 15px/19.5px var(--titulos); white-space: nowrap; color: var(--celeste); }
+        .modelo + .modelo::before { content: "→"; position: absolute; left: -21px; top: 43px; font-size: 15px; line-height: 19.5px; color: var(--azul); }
+        .evaluacion { background: var(--celeste); color: var(--azul-noche); }
+        .reveal .slides section .evaluacion > p:first-child > strong { color: var(--azul-noche); }
+        .nota { top: 409.6px; line-height: 18px; }
+
+        /* ---------- Diccionario al pie ---------- */
+        .diccionario { padding-top: 5.8px; border-top: 1px solid var(--borde); line-height: 16.2px; }
+        .reveal .slides section .diccionario p { width: 845px; }
+        .pregunta .diccionario { top: 476.6px; }
+        .modelos-lamina .diccionario { top: 460.4px; }
+        </style>
+---
+
+## Jóvenes que no estudian ni trabajan: ¿quiénes son y cómo llegar a ellos? {.portada background-color="#0B2545"}
+
+::: {.antetitulo}
+DIPLOMADO DATA SCIENCE PARA LAS CIENCIAS SOCIALES · MACHINE LEARNING · UDP
+:::
+
+::: {.autores}
+Natalia Llaumett · Maximiliano Correa · Camila Chomalí
+:::
+
+::: {.idea}
+No basta con contar cuántos son: para llegar a ellos hay que saber quiénes son y qué necesita cada uno.
+:::
+
+::::: {.cifras}
+::: {.cifra}
+**13,2%** de los jóvenes de 15 a 24 años no estudia ni trabaja (abril–junio 2025)
+:::
+
+::: {.cifra}
+**21,8%** es NINI en el quintil de menores ingresos, frente a 6% en el más alto
+:::
+
+::: {.cifra}
+**2 de 3** NINIs no buscan trabajo: necesitan otro tipo de apoyo
+:::
+:::::
+
+::: {.fuente}
+Fuente: OCEC UDP (2025), con datos de la ENE (INE) y la Casen 2022.
+:::
+
+::: {.notes}
+Hola, somos \[nombres\]. Nuestro proyecto trata sobre los jóvenes que no estudian ni trabajan, los llamados NINIs.
+
+Partimos con tres cifras. Primero, la magnitud: el 13,2% de los jóvenes de 15 a 24 años no estudia ni trabaja, y esta cifra se ha mantenido alta desde que existen datos. Es un problema estructural, no algo pasajero.
+
+Segundo, la desigualdad: en el quintil de menores ingresos, más de uno de cada cinco jóvenes es NINI, frente a solo un 6% en el quintil más alto. Además, el aumento reciente se concentra en las mujeres, muchas de ellas a cargo de tareas de cuidado.
+
+Tercero, y esto es lo que motiva nuestro proyecto: no todos los NINIs son iguales. Dos de cada tres ni siquiera busca trabajo. Una joven que cuida a sus hijos no necesita lo mismo que un joven desempleado que busca empleo. Por eso, tratarlos como un grupo homogéneo lleva a políticas mal focalizadas.
+
+Esto importa porque pasar años sin estudiar ni trabajar afecta los ingresos futuros, las pensiones y la movilidad social. Y como los recursos públicos son limitados, saber a quién llegar y con qué programa es clave.
+:::
+
+## Queremos predecir quién es NINI y de qué tipo {.pregunta background-color="#F4F8FD"}
+
+::: {.antetitulo}
+PREGUNTA, OBJETIVO Y DATOS
+:::
+
+::: {.idea}
+¿Qué características individuales y del hogar predicen que un joven de 15 a 29 años no estudie ni trabaje, y qué distingue a cada tipo de NINI?
+:::
+
+::: {.datos}
+**Datos:** Casen 2024 (Ministerio de Desarrollo Social y Familia) · jóvenes de 15 a 29 años · 70% entrenamiento y 30% prueba, estratificada
+:::
+
+```{=html}
+<svg class="conectores" viewBox="0 0 960 540" fill="none" stroke="#1D5FA8" stroke-width="1.5">
+  <path d="M214 312.1H234M254 276.1H234V348.1H254"/>
+  <path d="M424 348.1H474M474 276.1H449V420.1H474"/>
+</svg>
+```
+
+::: {.etapa .e1}
+ETAPA 1 · Y₁
+:::
+
+::: {.etapa .e2}
+ETAPA 2 · Y₂
+:::
+
+::: {.caja .jovenes}
+**Jóvenes de 15 a 29 años**
+
+Casen 2024
+:::
+
+::: {.caja .no-nini}
+**No NINI**
+
+Estudia o trabaja
+:::
+
+::: {.caja .nini}
+**NINI**
+
+asiste = 2 y activ = 2 o 3
+:::
+
+::: {.caja .tipo .t1}
+**Desocupado: busca trabajo (activ = 2)**
+
+→ Intermediación laboral y capacitación
+:::
+
+::: {.caja .tipo .t2}
+**Inactivo por cuidados (o7 = 3, 4, 5 o 10)**
+
+→ Salas cuna y sistema de cuidados
+:::
+
+::: {.caja .tipo .t3}
+**Inactivo por otras razones (resto de o7)**
+
+→ Reinserción educativa, salud y apoyo psicosocial
+:::
+
+::: {.diccionario}
+**Diccionario Casen 2024:** **asiste** = asiste a educación (1 sí, 2 no) · **activ** = condición de actividad (1 ocupado, 2 desocupado, 3 inactivo) · **o7** = razón por la que no buscó trabajo (3 cuidar niños, 4 cuidar adulto mayor, 5 cuidar otro familiar, 10 quehaceres del hogar)
+:::
+
+::: {.notes}
+Nuestra pregunta es: ¿qué características individuales y del hogar predicen que un joven de 15 a 29 años no estudie ni trabaje, y qué distingue a cada tipo de NINI?
+
+El objetivo es construir modelos que identifiquen a los jóvenes con mayor probabilidad de ser NINI, como insumo para focalizar programas de reinserción.
+
+Vamos a usar la Casen 2024, que es la más reciente. La elegimos por sobre la Encuesta Nacional de Empleo porque trae información del hogar: ingresos, hijos y personas que requieren cuidados, que es clave para este problema. Trabajamos con personas de 15 a 29 años y separamos la muestra en 70% para entrenar y 30% para evaluar.
+
+El diagrama muestra las dos etapas. En la primera separamos a los jóvenes entre NINI y no NINI, cruzando las variables de asistencia educacional y condición de actividad de la Casen.
+
+En la segunda, solo entre los NINIs, distinguimos tres tipos usando la razón por la que no buscan trabajo: los desocupados, que buscan empleo; los inactivos por cuidados; y los inactivos por otras razones, como enfermedad o desaliento. Cada tipo se asocia a una intervención distinta: intermediación laboral, sistema de cuidados, o reinserción educativa y apoyo psicosocial.
+:::
+
+## Comparamos cuatro modelos con las mismas variables {.modelos-lamina background-color="#E8F0FA"}
+
+::: {.antetitulo}
+VARIABLES Y MODELOS
+:::
+
+::::: {.variables}
+::: {.grupo}
+**Individuales**
+
+- Sexo y edad
+- Años de escolaridad
+- Tiene hijos
+- Discapacidad
+- Condición migrante
+- Pueblo indígena
+:::
+
+::: {.grupo}
+**Hogar**
+
+- Quintil de ingreso autónomo
+- Escolaridad del jefe de hogar
+- Niños menores de 6 años
+- Personas mayores o dependientes
+- Tamaño del hogar
+:::
+
+::: {.grupo}
+**Territorio**
+
+- Región
+- Zona urbana o rural
+:::
+:::::
+
+::::: {.modelos}
+::: {.modelo}
+**Baseline**
+
+Siempre «no NINI»: el piso a superar
+:::
+
+::: {.modelo}
+**Lasso logístico**
+
+Selecciona las variables que importan
+:::
+
+::: {.modelo}
+**CART**
+
+Reglas interpretables de riesgo
+:::
+
+::: {.modelo}
+**Random Forest**
+
+Mejor predicción e importancia de variables
+:::
+
+::: {.modelo .evaluacion}
+**Evaluación**
+
+Matriz de confusión
+
+**Sensibilidad** (principal)
+
+Precisión
+
+Balanced accuracy
+:::
+:::::
+
+::: {.nota}
+**Sensibilidad** = % de NINIs reales que el modelo detecta. En la etapa 2, CART y Random Forest clasifican los tres tipos.
+:::
+
+::: {.diccionario}
+**Diccionario Casen 2024:** **sexo**, **edad** · **esc** = años de escolaridad · **s5** = hijos nacidos vivos · **disc_wg** = discapacidad · **lugar_nac** = nacido fuera de Chile · **pueblos_indigenas** = pueblo indígena · **qaut** = quintil autónomo · **pco1** = 1: jefe de hogar · **depen_fun** = dependencia funcional · **may60c** = mayores de 60 en el hogar · **numper** = personas en el hogar · **region** · **area** = urbano o rural
+:::
+
+::: {.notes}
+Las variables predictoras se agrupan en tres dimensiones.
+
+Las individuales: sexo, edad, escolaridad, tener hijos, discapacidad, condición migrante y pertenencia a un pueblo indígena. Las del hogar: quintil de ingreso, escolaridad del jefe de hogar y la presencia de niños pequeños o personas dependientes, que capturan la carga de cuidados. Y las territoriales: región y zona urbana o rural. Esperamos que pesen distinto según el tipo de NINI: por ejemplo, tener hijos debería predecir sobre todo la inactividad por cuidados.
+
+Excluimos a propósito variables como el ingreso del trabajo o las horas trabajadas, porque solo existen si la persona trabaja, y eso sería fuga de información.
+
+En cuanto a los modelos, partimos con un baseline que predice siempre la clase mayoritaria. Como alrededor del 15% de los jóvenes es NINI, ese modelo acierta cerca de 85% sin detectar a nadie, así que es el piso a superar. Después comparamos Lasso logístico, para ver qué variables importan; árboles de clasificación, para obtener reglas interpretables; y Random Forest, para mejorar la predicción.
+
+Finalmente, evaluamos todos los modelos en el 30% de prueba con la matriz de confusión. Nuestra métrica principal es la sensibilidad: de todos los jóvenes que realmente son NINI, qué porcentaje detecta el modelo. La elegimos porque el accuracy engaña: predecir "no NINI" para todos acierta cerca de 85%, pero no detecta a ninguno. Y porque para focalizar un programa, dejar fuera a un NINI es más grave que incluir a alguien que no lo necesita. Como un modelo que marca a todos como NINI tendría sensibilidad perfecta, también reportamos la precisión y la balanced accuracy. Muchas gracias.
+:::
