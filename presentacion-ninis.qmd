@@ -259,7 +259,7 @@ VARIABLES Y MODELOS
 
 ::::: {.modelos}
 ::: {.modelo}
-**Baseline**
+**Modelo de<br>referencia**
 
 Siempre «no NINI»: el piso a superar
 :::
